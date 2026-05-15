@@ -1,6 +1,8 @@
 # Solar Cost Comparison Tool — User Guide
 
-A standalone, browser-based financial calculator that helps homeowners evaluate whether going solar makes financial sense. Compare your current electricity costs against multiple solar lease **and** solar purchase scenarios side-by-side, with long-term projections up to 25 years.
+![Solar Finance Analyzer Screenshot](solar-ss.jpg)
+
+A standalone, browser-based financial calculator that helps homeowners evaluate whether going solar makes financial sense. Compare your current electricity costs against multiple solar lease **and** purchase scenarios, account for insurance changes, battery add-ons, and realistic long-term cost escalation — then see which option actually saves you the most money over 25 years.
 
 ---
 
@@ -45,9 +47,9 @@ All values are **automatically saved** to your browser's local storage. Close an
 
 ## How It Works
 
-The tool calculates your **total monthly cost of living with energy** (electricity + insurance + solar payments) for each scenario, then projects those costs forward over 25 years accounting for annual rate increases.
+The tool calculates your **total monthly cost of living with energy** (electricity + insurance + solar payments) for each scenario, then projects those costs forward over 25 years accounting for annual escalation in utility rates and insurance premiums.
 
-**Key principle:** The app doesn't just compare your electric bill to a solar payment — it accounts for all the costs that change when you go solar, including potentially higher insurance premiums, liability coverage requirements, battery backup costs, and loan interest.
+**Key principle:** The app doesn't just compare your electric bill to a solar payment — it accounts for all the costs that change when you go solar, including potentially higher insurance premiums, battery add-ons, and federal tax credits if applicable.
 
 ---
 
@@ -88,7 +90,7 @@ The **Monthly total** shown is simply: Electric + Insurance = your current month
 Each scenario card represents one solar proposal you're evaluating. You can have up to 6 scenarios running simultaneously.
 
 Every scenario includes:
-- **Electric bill (with solar)** — What your utility bill is estimated to be *after* the solar system offsets your usage. This is usually much lower but rarely $0 (due to minimum charges, cloudy days, etc.)
+- **Electric bill (with solar)** — What your utility bill is estimated to be *after* the solar system offsets your usage. This is usually much lower but rarely $0 (due to minimum charges, cloudy days, and seasonal variation).
 - **HO insurance (monthly)** — Your new insurance cost with solar panels. Some carriers charge more or you may need to switch carriers.
 
 Each card shows:
@@ -190,7 +192,7 @@ The app automatically calculates:
 - **Monthly payment** = Standard amortization calculation
 - **Total interest paid** = Total payments − Principal
 
-**Key advantage of purchase:** Once the loan is paid off, your monthly solar-related fixed costs drop to **$0** (or near-zero if you have battery/liability). The app shows your "after payoff" monthly cost and marks the payoff year in projections.
+**Key advantage of purchase:** Once the loan is paid off, your monthly solar-related fixed costs drop to **$0** (or near-zero if you have battery/liability). The app shows your "after payoff" monthly cost separately so you can see the dramatic drop.
 
 **Characteristics:**
 - ✅ You own the system and all energy it produces
@@ -237,7 +239,7 @@ Some solar lease companies include an annual escalation clause — your lease pa
 |-------|-------------|
 | **Annual lease increase** | Percentage your lease payment rises each year (e.g., 1.5–2.9%) |
 
-> ⚠️ **Important:** An escalator significantly impacts long-term costs. A 2.9% escalator on a $150/mo lease means you'd be paying $218/mo by year 15 and $299/mo by year 25. Always ask your solar rep if their proposal includes an escalator.
+> ⚠️ **Important:** An escalator significantly impacts long-term costs. A 2.9% escalator on a $150/mo lease means you'd be paying $218/mo by year 15 and $299/mo by year 25. Always ask your solar rep whether escalation is built in.
 
 ---
 
@@ -333,25 +335,25 @@ You have cash available and want to see the pure economics of buying outright.
 ## FAQ
 
 **Q: Where is my data stored?**
-A: Everything is saved in your browser's local storage. It never leaves your computer — there's no server, no account, no cloud storage. If you clear your browser data, your saved values will be lost.
+A: Everything is saved in your browser's local storage. It never leaves your computer — there's no server, no account, no cloud storage. If you clear your browser data, your saved values will be erased.
 
 **Q: Can I run this offline?**
 A: Yes. The app is fully self-contained in the single HTML file. The only online dependency is Google Fonts for typography — without internet, it falls back to system fonts and works perfectly.
 
 **Q: What does "escalation" mean?**
-A: It's the annual percentage increase in costs. If your electric rate escalates at 5%, a $200/mo bill today becomes $210/mo next year, $220.50 the year after, and so on (compound growth). Over 25 years, this compounding effect is dramatic.
+A: It's the annual percentage increase in costs. If your electric rate escalates at 5%, a $200/mo bill today becomes $210/mo next year, $220.50 the year after, and so on (compound growth). Over 25 years, escalation can double or triple a cost.
 
 **Q: Why does my solar scenario cost MORE than my current baseline?**
-A: This can happen if the combined solar payment + reduced electric + insurance exceeds your current costs. It often occurs with smaller systems that don't offset enough electricity, expensive lease terms, or when insurance costs increase significantly with solar. Battery add-ons and liability insurance also add costs.
+A: This can happen if the combined solar payment + reduced electric + insurance exceeds your current costs. It often occurs with smaller systems that don't offset enough electricity, expensive lease terms, or high insurance premiums. The chart and table will show this clearly.
 
 **Q: How accurate is the loan payment calculation?**
-A: The app uses the standard amortization formula (same as any loan calculator). The monthly payment is calculated from: principal × (rate × (1+rate)^n) / ((1+rate)^n − 1). Actual loan terms may vary based on credit score, lender fees, etc.
+A: The app uses the standard amortization formula (same as any loan calculator). The monthly payment is calculated from: principal × (rate × (1+rate)^n) / ((1+rate)^n − 1). Actual loan terms from your solar provider will be the source of truth.
 
 **Q: Should I include my tax credit in the loan calculation?**
-A: The app models the tax credit as a reduction to your overall cumulative cost (received after year 1). It does NOT reduce your loan amount automatically — because in reality, you finance the full amount and get the credit back later. If you plan to use the credit to pay down your loan principal, you can manually reduce your "system cost" or increase your "down payment" to simulate this.
+A: The app models the tax credit as a reduction to your overall cumulative cost (received after year 1). It does NOT reduce your loan amount automatically — because in reality, you finance the full cost and then recoup the credit via taxes.
 
 **Q: What if my insurance carrier won't cover solar?**
-A: Enter the premium from a new solar-compatible carrier in the scenario's "HO insurance" field. This is common — some carriers have solar exclusions, requiring you to switch to a carrier that covers solar equipment.
+A: Enter the premium from a new solar-compatible carrier in the scenario's "HO insurance" field. This is common — some carriers have solar exclusions, requiring you to switch to a carrier that specializes in renewable energy systems.
 
 **Q: Can I compare more than 6 scenarios?**
 A: The app limits to 6 simultaneous scenarios for readability. You can print/save a report, then reset and configure a different set of scenarios for comparison.
@@ -371,4 +373,4 @@ A: Click the "Reset" button in the top bar. This will clear all saved data and r
 
 ---
 
-*This tool is for personal financial planning and educational purposes only. It is not professional financial, tax, or legal advice. Always consult with qualified professionals before making major financial decisions.*
+*This tool is for personal financial planning and educational purposes only. It is not professional financial, tax, or legal advice. Always consult with qualified professionals before making major financial decisions.
